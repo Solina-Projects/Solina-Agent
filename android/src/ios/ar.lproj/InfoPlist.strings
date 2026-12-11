@@ -20,3 +20,5 @@
 "NSHealthUpdateUsageDescription" = "يحتاج nanoMuse إلى إذن الكتابة في HealthKit لتسجيل بيانات صحية مثل الخطوات والوزن وكمية الماء نيابةً عنك.";
 "NSAppleMusicUsageDescription" = "يستخدم nanoMuse الوصول إلى مكتبة الوسائط للبحث في مكتبتك الموسيقية والتحكم في التشغيل نيابةً عنك.";
 "NSLocalNetworkUsageDescription" = "يستخدم nanoMuse الشبكة المحلية لخادم التصحيح ولكي يتمكن المساعد من الوصول إلى الخدمات التي تعمل على شبكتك المحلية.";
+"NSAlarmKitUsageDescription" = "يستخدم nanoMuse خدمة AlarmKit لكي يتمكن مساعد الذكاء الاصطناعي من ضبط المنبهات والمؤقتات نيابةً عنك.";
+"NSHomeKitUsageDescription" = "يستخدم nanoMuse الوصول إلى HomeKit لكي يتمكن مساعد الذكاء الاصطناعي من الاستعلام عن ملحقات منزلك الذكي والتحكم بها نيابةً عنك.";
