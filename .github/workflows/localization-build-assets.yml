@@ -43,4 +43,7 @@ jobs:
           git config user.email "41898282+Solina-Projects@users.noreply.github.com"
           git add nanomuse/server/static cloud/nanomuse_cloud/console/admin
           git commit -s -m "build(web): refresh generated web and console assets"
-          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          branch="${{ github.event.pull_request.head.ref }}"
+          git fetch origin "$branch"
+          git rebase "origin/$branch"
+          git push origin "HEAD:$branch"
