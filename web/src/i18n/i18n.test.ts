@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { dictionaryKeys, getLocale, setLocaleSetting, t } from "./index";
 import zhCN from "./zh-CN";
 import fa from "./fa";
@@ -11,7 +11,10 @@ const SOURCES = import.meta.glob<string>(["../**/*.ts", "../**/*.tsx", "!../**/*
   eager: true,
 });
 
-afterEach(() => setLocaleSetting("en"));
+afterEach(() => {
+  setLocaleSetting("en");
+  vi.unstubAllGlobals();
+});
 
 describe("t", () => {
   it("returns the English key when there is no translation", () => {
@@ -78,6 +81,7 @@ describe("Persian and Arabic locales", () => {
   });
 
   it("sets the document direction for RTL languages and restores LTR", () => {
+    vi.stubGlobal("document", { documentElement: { lang: "", dir: "" } });
     setLocaleSetting("fa");
     expect(document.documentElement.lang).toBe("fa");
     expect(document.documentElement.dir).toBe("rtl");
