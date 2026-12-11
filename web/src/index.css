@@ -50,7 +50,7 @@
   --color-ink-fg: var(--om-ink-fg);
   --font-sans:
     "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, sans-serif;
 }
 
 /* `dark:` follows the theme chosen under Settings → Appearance (<html data-theme>), not the
@@ -494,3 +494,19 @@ html.desktop[data-platform="darwin"] .titlebar-room {
     animation: none;
   }
 }
+
+
+/* Persian and Arabic: direction is applied at the document root by i18n/applyLang().
+   Use logical text/list alignment and isolate code so mixed scripts remain readable. */
+html[dir="rtl"] { direction: rtl; }
+html[dir="rtl"] body { text-align: start; }
+html[dir="rtl"] :is(input, textarea, select, [contenteditable="true"]) {
+  direction: rtl;
+  text-align: start;
+}
+html[dir="rtl"] .md { direction: rtl; text-align: start; }
+.md :is(ul, ol) { padding-inline-start: 1.3em; padding-left: 0; }
+.md :is(code, pre) { unicode-bidi: isolate; }
+html[dir="rtl"] .md pre,
+html[dir="rtl"] .md pre code { direction: ltr; text-align: left; }
+html[dir="rtl"] :is(bdi, [dir="auto"]) { unicode-bidi: isolate; }
