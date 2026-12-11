@@ -20,3 +20,5 @@
 "NSHealthUpdateUsageDescription" = "nanoMuse برای ثبت داده‌های سلامت مانند تعداد قدم‌ها، وزن و میزان آب مصرفی از طرف شما به دسترسی نوشتن در HealthKit نیاز دارد.";
 "NSAppleMusicUsageDescription" = "nanoMuse برای جستجو در کتابخانهٔ موسیقی و کنترل پخش از طرف شما به دسترسی کتابخانهٔ رسانه نیاز دارد.";
 "NSLocalNetworkUsageDescription" = "nanoMuse برای سرور اشکال‌زدایی و دسترسی دستیار به سرویس‌های در حال اجرا در شبکهٔ محلی شما از شبکهٔ محلی استفاده می‌کند.";
+"NSAlarmKitUsageDescription" = "nanoMuse برای اینکه دستیار هوش مصنوعی بتواند از طرف شما زنگ هشدار و تایمر تنظیم کند، از AlarmKit استفاده می‌کند.";
+"NSHomeKitUsageDescription" = "nanoMuse برای اینکه دستیار هوش مصنوعی بتواند لوازم خانهٔ هوشمند شما را بررسی و کنترل کند، از دسترسی HomeKit استفاده می‌کند.";
