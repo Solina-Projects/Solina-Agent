@@ -943,13 +943,13 @@
     <string name="skill_import_url_instruction">أدخل رابط ملف SKILL.md؛ روابط GitHub مدعومة.</string>
     <string name="skill_import_url_label">الرابط</string>
     <string name="skill_import_url_placeholder">github.com/user/repo/blob/main/SKILL.md</string>
-    <string name="skill_import_paste_instruction">الصق محتوى ملف SKILL.md. يجب أن يتضمن ترويسة YAML تحتوي على الحقل 'name'.</string>
+    <string name="skill_import_paste_instruction">الصق محتوى ملف SKILL.md. يجب أن يتضمن ترويسة YAML تحتوي على الحقل \'name\'.</string>
     <string name="skill_import_paste_label">محتوى SKILL.md</string>
     <string name="skill_import_file_instruction">اختر ملف .md أو .zip أو .skill من جهازك.</string>
     <string name="skill_import_file_button">اختيار ملف</string>
     <string name="skill_import_error_no_url">أدخل رابطًا</string>
     <string name="skill_import_error_invalid">ملف SKILL.md غير صالح أو أن المهارة موجودة بالفعل</string>
-    <string name="skill_import_error_format">ملف SKILL.md غير صالح. تأكد من وجود ترويسة YAML تتضمن الحقل 'name:'.</string>
+    <string name="skill_import_error_format">ملف SKILL.md غير صالح. تأكد من وجود ترويسة YAML تتضمن الحقل \'name:\'.</string>
     <string name="skill_import_in_progress">جارٍ الاستيراد…</string>
     <string name="skill_import_submit">استيراد</string>
     <string name="skill_detail_label_modified">آخر تعديل</string>
@@ -966,7 +966,7 @@
     <string name="skill_detail_section_update">التحديث</string>
     <string name="skill_detail_status_reading">جارٍ قراءة الملف…</string>
     <string name="skill_detail_error_empty">الملف فارغ أو تعذرت قراءته</string>
-    <string name="skill_detail_error_invalid">ملف SKILL.md غير صالح (ترويسة frontmatter تفتقد 'name:')</string>
+    <string name="skill_detail_error_invalid">ملف SKILL.md غير صالح (ترويسة frontmatter تفتقد \'name:\')</string>
     <string name="skill_detail_error_update_failed">فشل التحديث</string>
     <string name="skill_detail_status_downloading">جارٍ التنزيل…</string>
     <string name="skill_detail_status_rescanning">جارٍ إعادة الفحص…</string>
@@ -1216,7 +1216,7 @@
     <string name="add_provider_subtitle_openrouter">يجمع نماذج GPT وClaude وGemini وLlama وغيرها من النماذج الشائعة</string>
     <string name="add_provider_subtitle_xai">يعمل مع سلسلة نماذج Grok</string>
     <string name="add_provider_configure_provider">إعداد %1$s</string>
-    <string name="add_provider_auto_append_v1_quoted">إضافة "/v1" تلقائيًا</string>
+    <string name="add_provider_auto_append_v1_quoted">إضافة \"/v1\" تلقائيًا</string>
     <string name="add_models_to_group_add_count">إضافة (%1$d)</string>
     <string name="provider_detail_https_api_example_placeholder">https://api.example.com</string>
     <string name="provider_detail_models_count_header">النماذج (%1$d)</string>

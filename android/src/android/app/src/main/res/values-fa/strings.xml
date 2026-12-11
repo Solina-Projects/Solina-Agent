@@ -927,13 +927,13 @@
     <string name="skill_import_url_instruction">نشانی فایل SKILL.md را وارد کنید؛ پیوندهای GitHub پشتیبانی می‌شوند.</string>
     <string name="skill_import_url_label">نشانی</string>
     <string name="skill_import_url_placeholder">github.com/user/repo/blob/main/SKILL.md</string>
-    <string name="skill_import_paste_instruction">محتوای فایل SKILL.md را جای‌گذاری کنید. فایل باید بخش YAML frontmatter شامل فیلد 'name' داشته باشد.</string>
+    <string name="skill_import_paste_instruction">محتوای فایل SKILL.md را جای‌گذاری کنید. فایل باید بخش YAML frontmatter شامل فیلد \'name\' داشته باشد.</string>
     <string name="skill_import_paste_label">محتوای SKILL.md</string>
     <string name="skill_import_file_instruction">یک فایل .md، .zip یا .skill از دستگاه انتخاب کنید.</string>
     <string name="skill_import_file_button">انتخاب فایل</string>
     <string name="skill_import_error_no_url">یک نشانی وارد کنید</string>
     <string name="skill_import_error_invalid">فایل SKILL.md نامعتبر است یا این مهارت از قبل وجود دارد</string>
-    <string name="skill_import_error_format">فایل SKILL.md نامعتبر است. وجود YAML frontmatter با فیلد 'name:' را بررسی کنید.</string>
+    <string name="skill_import_error_format">فایل SKILL.md نامعتبر است. وجود YAML frontmatter با فیلد \'name:\' را بررسی کنید.</string>
     <string name="skill_import_in_progress">در حال واردکردن…</string>
     <string name="skill_import_submit">واردکردن</string>
     <string name="skill_detail_label_modified">آخرین ویرایش</string>
@@ -950,7 +950,7 @@
     <string name="skill_detail_section_update">به‌روزرسانی</string>
     <string name="skill_detail_status_reading">در حال خواندن فایل…</string>
     <string name="skill_detail_error_empty">فایل خالی است یا خواندن آن ممکن نشد</string>
-    <string name="skill_detail_error_invalid">فایل SKILL.md معتبر نیست (بخش frontmatter فاقد 'name:' است)</string>
+    <string name="skill_detail_error_invalid">فایل SKILL.md معتبر نیست (بخش frontmatter فاقد \'name:\' است)</string>
     <string name="skill_detail_error_update_failed">به‌روزرسانی ناموفق بود</string>
     <string name="skill_detail_status_downloading">در حال دریافت…</string>
     <string name="skill_detail_status_rescanning">در حال بررسی دوباره…</string>
