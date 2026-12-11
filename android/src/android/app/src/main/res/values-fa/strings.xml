@@ -1090,7 +1090,7 @@
     <string name="add_provider_the_label_is_shown_in_the_provider_list_">این برچسب در فهرست ارائه‌دهندگان و انتخاب‌گر مدل نمایش داده می‌شود.</string>
     <string name="add_provider_credential">اطلاعات ورود</string>
     <string name="add_provider_your_key_is_stored_securely_in_encrypted">کلید شما به‌صورت امن در فضای رمزگذاری‌شده ذخیره می‌شود و هرگز از دستگاه خارج نمی‌شود.</string>
-    <string name="add_provider_endpoint_anthropic_hint">از نقطه پایانی رسمی Anthropic بدون تغییر استفاده کنید. برای سرویس‌های شخص ثالث سازگار با Anthropic، مانند Mimo، ممکن است نشانی پایه به پسوند مسیری مانند "/anthropic" نیاز داشته باشد؛ مستندات ارائه‌دهنده را بررسی کنید. نشانی بدون تغییر استفاده و "/v1/messages" به آن افزوده می‌شود.</string>
+    <string name="add_provider_endpoint_anthropic_hint">از نقطه پایانی رسمی Anthropic بدون تغییر استفاده کنید. برای سرویس‌های شخص ثالث سازگار با Anthropic، مانند Mimo، ممکن است نشانی پایه به پسوند مسیری مانند \"/anthropic\" نیاز داشته باشد؛ مستندات ارائه‌دهنده را بررسی کنید. نشانی بدون تغییر استفاده و \"/v1/messages\" به آن افزوده می‌شود.</string>
     <string name="add_provider_custom_api_base_optional">نشانی پایه API سفارشی (اختیاری)</string>
     <string name="add_provider_authentication">احراز هویت</string>
     <string name="add_provider_sign_in_succeeded_the_token_is_stored_in">ورود موفق بود. توکن در فضای رمزگذاری‌شده ذخیره شده است. برای افزودن ارائه‌دهنده، «ذخیره» را لمس کنید.</string>

@@ -1106,7 +1106,7 @@
     <string name="add_provider_the_label_is_shown_in_the_provider_list_">يظهر هذا الاسم في قائمة المزوّدات ومحدد النماذج.</string>
     <string name="add_provider_credential">بيانات الاعتماد</string>
     <string name="add_provider_your_key_is_stored_securely_in_encrypted">يُخزّن مفتاحك بأمان في مساحة تخزين مشفّرة ولا يغادر الجهاز مطلقًا.</string>
-    <string name="add_provider_endpoint_anthropic_hint">استخدم نقطة نهاية Anthropic الرسمية كما هي. بالنسبة إلى الخدمات الخارجية المتوافقة مع Anthropic مثل Mimo، قد يحتاج العنوان الأساسي إلى لاحقة مسار مثل "/anthropic"؛ راجع وثائق المزوّد. يُستخدم العنوان حرفيًا مع إلحاق "/v1/messages".</string>
+    <string name="add_provider_endpoint_anthropic_hint">استخدم نقطة نهاية Anthropic الرسمية كما هي. بالنسبة إلى الخدمات الخارجية المتوافقة مع Anthropic مثل Mimo، قد يحتاج العنوان الأساسي إلى لاحقة مسار مثل \"/anthropic\"؛ راجع وثائق المزوّد. يُستخدم العنوان حرفيًا مع إلحاق \"/v1/messages\".</string>
     <string name="add_provider_custom_api_base_optional">عنوان API الأساسي المخصص (اختياري)</string>
     <string name="add_provider_authentication">المصادقة</string>
     <string name="add_provider_sign_in_succeeded_the_token_is_stored_in">نجح تسجيل الدخول. تم تخزين الرمز في مساحة مشفّرة. انقر على حفظ لإضافة المزوّد.</string>
