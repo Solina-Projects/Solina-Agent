@@ -35,12 +35,12 @@ jobs:
           npm run build
       - name: Commit generated assets when changed
         run: |
-          if [ -z "$(git status --porcelain nanomuse/server/static cloud/cloud/nanomuse_cloud/console/admin)" ]; then
+          if [ -z "$(git status --porcelain nanomuse/server/static cloud/nanomuse_cloud/console/admin)" ]; then
             echo "Generated web and admin-console assets are already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+Solina-Projects@users.noreply.github.com"
-          git add nanomuse/server/static cloud/cloud/nanomuse_cloud/console/admin
+          git add nanomuse/server/static cloud/nanomuse_cloud/console/admin
           git commit -s -m "build(web): refresh generated web and console assets"
           git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
