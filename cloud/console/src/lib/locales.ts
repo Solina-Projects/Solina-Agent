@@ -2,7 +2,7 @@
  *  (locales.test.ts checks the keys match and that no string carries an em dash or an
  *  exclamation mark). Plain sentences that say what a thing does. */
 
-export type Lang = "zh" | "en";
+export type Lang = "zh" | "en" | "fa" | "ar";
 
 export const zh = {
   an: {
