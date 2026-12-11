@@ -1254,6 +1254,16 @@ struct ContentView: View {
     /// override where the user just chose to be.
     private static let pendingBackgroundNavigationTTL: TimeInterval = 90
 
+    /// The app's in-app language preference is authoritative; when it is set to
+    /// System, follow the device's preferred language. SwiftUI does not infer
+    /// RTL from a custom Bundle localization override on its own.
+    private var appLayoutDirection: LayoutDirection {
+        let preferred = UserDefaults.standard.string(forKey: "appLanguage") ?? ""
+        let language = preferred.isEmpty ? (Locale.preferredLanguages.first ?? "") : preferred
+        let code = language.lowercased().split(separator: "-").first.map(String.init) ?? language.lowercased()
+        return (code == "fa" || code == "ar") ? .rightToLeft : .leftToRight
+    }
+
     var body: some View {
         GeometryReader { geo in
             let wide = isIPad && geo.size.width >= compactThreshold
@@ -1280,6 +1290,7 @@ struct ContentView: View {
                 wireMenuActions()
             }
         }
+        .environment(\\.layoutDirection, appLayoutDirection)
         .onReceive(
             NotificationCenter.default.publisher(for: .sessionDidCreate),
             perform: handleSessionCreatedForPendingFolder
