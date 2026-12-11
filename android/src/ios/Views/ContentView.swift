@@ -1290,7 +1290,7 @@ struct ContentView: View {
                 wireMenuActions()
             }
         }
-        .environment(\\.layoutDirection, appLayoutDirection)
+        .environment(\.layoutDirection, appLayoutDirection)
         .onReceive(
             NotificationCenter.default.publisher(for: .sessionDidCreate),
             perform: handleSessionCreatedForPendingFolder
