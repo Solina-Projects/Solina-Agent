@@ -1443,4 +1443,5 @@
     <string name="nm_version_downloading">جارٍ تنزيل التحديث (%1$d%%)…</string>
     <string name="nm_version_verifying">جارٍ التحقق من الحزمة…</string>
     <string name="nm_version_ready">تم تنزيل %1$s، انقر للتثبيت</string>
+    <string name="nm_version_download_failed">فشل التنزيل، انقر لفتح صفحة التنزيل</string>
 </resources>
