@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nm_status_waiting">در انتظار شما</string>
+    <string name="nm_status_replying">در حال نوشتن پاسخ</string>
+    <string name="nm_status_on">در حال انجام: %1$s</string>
+    <string name="nm_status_working">در حال انجام</string>
+    <string name="nm_home_not_ready">یک لحظه صبر کنید، گفتگو هنوز در حال بارگذاری است.</string>
+    <string name="nm_chat_menu_rename">تغییر نام گفتگو</string>
+    <string name="nm_intro_hello">سلام، من nanoMuse هستم؛ دستیار شما که روی گوشی‌تان زندگی می‌کند. اجازه دهید بخشی از کارهایتان را انجام دهم.</string>
+    <string name="nm_intro_ask_name">قبل از شروع، دوست دارید شما را چه صدا کنم؟</string>
+    <string name="nm_naming_title">برای من نامی انتخاب کنید</string>
+    <string name="nm_naming_custom">نام دیگری…</string>
+    <string name="nm_naming_placeholder">نام را اینجا بنویسید</string>
+    <string name="nm_tab_chat">گفتگو</string>
+    <string name="nm_tab_ideas">ایده‌ها</string>
+    <string name="nm_tab_goals">هدف‌ها</string>
+    <string name="nm_tab_library">کتابخانه</string>
+    <string name="nm_more">بیشتر</string>
+    <string name="nm_open_drawer">گفتگوها</string>
+    <string name="nm_drawer_main_chat">گفتگوی اصلی</string>
+    <string name="nm_drawer_side_chats">گفتگوهای جانبی</string>
+</resources>

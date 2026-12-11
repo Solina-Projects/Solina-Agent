@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nm_status_waiting">بانتظارك</string>
+    <string name="nm_status_replying">يكتب الرد</string>
+    <string name="nm_status_on">قيد التنفيذ: %1$s</string>
+    <string name="nm_status_working">قيد التنفيذ</string>
+    <string name="nm_home_not_ready">لحظة من فضلك، لا تزال المحادثة قيد التحميل.</string>
+    <string name="nm_chat_menu_rename">إعادة تسمية المحادثة</string>
+    <string name="nm_intro_hello">مرحبًا، أنا nanoMuse، مساعدك الموجود على هاتفك. دعني أساعدك في إنجاز بعض مهامك.</string>
+    <string name="nm_intro_ask_name">قبل أن نبدأ، ماذا تحب أن أناديك؟</string>
+    <string name="nm_naming_title">اختر لي اسمًا</string>
+    <string name="nm_naming_custom">اسم آخر…</string>
+    <string name="nm_naming_placeholder">اكتب اسمًا هنا</string>
+    <string name="nm_tab_chat">المحادثة</string>
+    <string name="nm_tab_ideas">الأفكار</string>
+    <string name="nm_tab_goals">الأهداف</string>
+    <string name="nm_tab_library">المكتبة</string>
+    <string name="nm_more">المزيد</string>
+    <string name="nm_open_drawer">المحادثات</string>
+    <string name="nm_drawer_main_chat">المحادثة الرئيسية</string>
+    <string name="nm_drawer_side_chats">المحادثات الجانبية</string>
+</resources>

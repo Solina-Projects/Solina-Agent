@@ -50,7 +50,7 @@
   --color-ink-fg: var(--om-ink-fg);
   --font-sans:
     "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, sans-serif;
 }
 
 /* `dark:` follows the theme chosen under Settings → Appearance (<html data-theme>), not the
@@ -473,7 +473,7 @@ html.desktop[data-platform="darwin"] .titlebar-room {
 .sheet-in {
   animation: om-sheet 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-/* the chats drawer sliding in from the left (the phone's hamburger) */
+/* The drawer enters from the inline-start edge in both writing directions. */
 @keyframes om-drawer-in {
   from {
     transform: translateX(-100%);
@@ -485,6 +485,17 @@ html.desktop[data-platform="darwin"] .titlebar-room {
 .drawer-in {
   animation: om-drawer-in 0.2s ease-out;
 }
+html[dir="rtl"] .drawer-in {
+  animation-name: om-drawer-in-rtl;
+}
+@keyframes om-drawer-in-rtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
 /* with reduced motion asked for, sheets, drawers and toasts appear in place and the typing dots hold still */
 @media (prefers-reduced-motion: reduce) {
   .rise,
@@ -494,3 +505,19 @@ html.desktop[data-platform="darwin"] .titlebar-room {
     animation: none;
   }
 }
+
+
+/* Persian and Arabic: direction is applied at the document root by i18n/applyLang().
+   Use logical text/list alignment and isolate code so mixed scripts remain readable. */
+html[dir="rtl"] { direction: rtl; }
+html[dir="rtl"] body { text-align: start; }
+html[dir="rtl"] :is(input, textarea, select, [contenteditable="true"]) {
+  direction: rtl;
+  text-align: start;
+}
+html[dir="rtl"] .md { direction: rtl; text-align: start; }
+.md :is(ul, ol) { padding-inline-start: 1.3em; }
+.md :is(code, pre) { unicode-bidi: isolate; }
+html[dir="rtl"] .md pre,
+html[dir="rtl"] .md pre code { direction: ltr; text-align: left; }
+html[dir="rtl"] :is(bdi, [dir="auto"]) { unicode-bidi: isolate; }
