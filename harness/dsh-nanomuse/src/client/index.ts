@@ -171,7 +171,6 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => installRtlDirection(), 'nanomuse: RTL direction')
   const t = locale.bind('nanomuse') as Translate
   ctx.effect(() => ensureStyles(), 'nanomuse: stylesheet')
-  ctx.effect(() => installRtlDirection(), 'nanomuse: rtl direction')
   // The Muse composer and column unless the Developer switch asks for the harness's own.
   ctx.effect(() => {
     const apply = () => setMuseMode(!getPrefs().showHarness, t('cpPlaceholder'), getPrefs().showSteps)
