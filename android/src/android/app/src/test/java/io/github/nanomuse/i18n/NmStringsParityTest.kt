@@ -103,7 +103,7 @@ class NmStringsParityTest {
      * whole in quotes, to keep a trailing space, is the one allowed use.
      */
     @Test fun `no bare double quote inside a string`() {
-        for (f in localeFiles() + File(res, "values/nm_strings.xml")) {
+        for (f in localeFiles() + stagedLocaleFiles() + File(res, "values/nm_strings.xml")) {
             val bare = stringRx.findAll(f.readText()).filter { m ->
                 val body = m.groupValues[2]
                 val wrapped = body.length >= 2 && body.startsWith("\"") && body.endsWith("\"") && body.count { it == '"' } == 2
@@ -116,7 +116,7 @@ class NmStringsParityTest {
     /** The house style: no em dashes in copy; a comma, colon or full stop instead. 非营利 is the word, not 非盈利. */
     @Test fun `no em dashes and no 非盈利 in the strings`() {
         val commentRx = Regex("""<!--.*?-->""", RegexOption.DOT_MATCHES_ALL)
-        for (f in localeFiles() + File(res, "values/nm_strings.xml")) {
+        for (f in localeFiles() + stagedLocaleFiles() + File(res, "values/nm_strings.xml")) {
             val body = f.readText().replace(commentRx, "")
             val dashed = Regex("""name="([^"]+)"[^<]*—""").findAll(body).map { it.groupValues[1] }.toList()
             assertEquals("${f.locale}: em dash in ${dashed.take(8)}", emptyList<String>(), dashed)
