@@ -695,4 +695,23 @@
     <string name="browser_settings_idle_timeout">مهلت بی‌کاری زبانه</string>
     <string name="browser_settings_idle_timeout_desc">برای آزادکردن حافظه، زبانه‌های استفاده‌نشده پس از این تعداد دقیقه بسته می‌شوند.</string>
     <string name="browser_settings_minutes_label">دقیقه</string>
+    <string name="browser_settings_cookies_title">کوکی‌ها و داده‌های وب‌سایت</string>
+    <string name="browser_settings_filter_by_domain">فیلتر بر اساس دامنه</string>
+    <string name="browser_settings_no_domains_match">هیچ دامنه‌ای با «%1$s» مطابقت ندارد</string>
+    <string name="browser_settings_cookies_stored">کوکی‌ها روی این دستگاه ذخیره می‌شوند</string>
+    <string name="browser_settings_no_cookies">کوکی‌ای ذخیره نشده است</string>
+    <string name="browser_settings_clear_cookies_for">پاک‌کردن کوکی‌های %1$s</string>
+    <string name="browser_settings_clear_all_cookies">پاک‌کردن همه کوکی‌ها و داده‌ها</string>
+    <string name="browser_settings_clear_all_dialog_title">همه داده‌های وب‌سایت پاک شوند؟</string>
+    <string name="browser_settings_clear_all_dialog_message">همه کوکی‌ها و داده‌های وب‌سایت حذف می‌شوند. از همه وب‌سایت‌ها خارج خواهید شد.</string>
+    <string name="browser_history_title">تاریخچه</string>
+    <string name="browser_history_search">جست‌وجو در تاریخچه</string>
+    <string name="browser_history_empty_title">تاریخچه مرور خالی است</string>
+    <string name="browser_history_empty_subtitle">تاریخچه به مدت ۷ روز نگهداری می‌شود</string>
+    <string name="browser_history_results">نتایج</string>
+    <string name="browser_history_clear_dialog_title">تاریخچه مرور پاک شود؟</string>
+    <string name="browser_history_clear_dialog_message">تمام تاریخچه مرور حذف می‌شود. این کار قابل بازگشت نیست.</string>
+    <string name="terminal_title">پوسته nanoMuse</string>
+    <string name="terminal_hide_keyboard">پنهان‌کردن صفحه‌کلید</string>
+    <string name="action_print">چاپ</string>
 </resources>
