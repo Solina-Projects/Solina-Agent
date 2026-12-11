@@ -6,10 +6,11 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Every nanoMuse string in every language: each locale's `nm_strings.xml` under `res/values-…`
- * carries exactly the keys of the English file, with the same format placeholders (a locale that lacked a key would
- * silently fall back to English on the device). The plural quantities are the locale's own, so only
- * the plural names are compared. Runs from the module directory, as unit tests do.
+ * Fully translated nanoMuse catalogs carry the complete English key set and matching format
+ * placeholders. Persian and Arabic are explicitly staged: Android falls back to the default
+ * resources for strings not yet translated, so their present overrides are checked for valid
+ * keys and placeholder parity without pretending the catalogs are complete. Plural quantities
+ * are locale-specific, so only plural names are compared. Runs from the module directory.
  */
 class NmStringsParityTest {
     private val res: File = listOf("src/main/res", "app/src/main/res").map(::File).first { it.isDirectory }
