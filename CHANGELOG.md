@@ -14,6 +14,8 @@ All notable changes to nanoMuse. The format follows [Keep a Changelog](https://k
 
 ### Android
 
+- Added Persian and Arabic to the app. Both read right to left, every nanoMuse string is translated (including the weekday names and the name suggestions, which were missing), and both appear in the language picker and in the per-app language list.
+
 ### iOS
 
 ### Project

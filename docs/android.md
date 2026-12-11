@@ -398,7 +398,7 @@ model_not_offered` → *Open Settings*; `503 service_paused`, `sync_paused`, `hu
 5xx or empty answer → *Try again*. `429 allowance_exhausted` and `daily_cap` keep the allowance
 card; with `paused: true` (relay 0.22) its lead says the allowance is *paused on this relay for
 now, not used up* and that what is left stays as it is. The sentences are
-`NanoMuseCloud.describe`'s, the same ones the sign-in and account pages use, in all 17 locales
+`NanoMuseCloud.describe`'s, the same ones the sign-in and account pages use, in all 19 locales
 (`nm_cloud_err_*`). Unit tests: `RelayRefusalTest`, `GuidanceTest`.
 
 **Settings → Network** (`net/OwnProviderProxy.kt`, `ui/net/NetworkScreen.kt`,
@@ -689,7 +689,7 @@ like the Python package's version does.
 | `backup/` | What nanoMuse adds to the upstream backup (*Settings → Backup and restore*, `minis://settings/backup`): under *Chats*, *Files in the chats* (on by default) can be turned off so the chats travel as messages only, each session's files listed in the package as tombstones and the other categories unchanged, which keeps a 1.5 GB package down to a few MB for a server that refuses large uploads ([#561](https://github.com/nano-muse/nanoMuse/issues/561)); a `413` from a destination names the server's upload limit (`BackupHints`); and `nanomuse-backup run` in the sandbox makes one backup with the page's saved choices and every enabled destination, recorded in the page's history (`BackupRun`; `status`, `history`, `choices` read it), so a scheduled task can keep the phone backed up. It refuses when encryption is on, since the passphrase is typed on the page and never reaches the shell, and when no destination is enabled ([#560](https://github.com/nano-muse/nanoMuse/issues/560)) |
 | `connectors/`, `ui/connectors/` | The connectors catalogue (`ConnectorsCatalogue` reads the asset), MCP authorization discovery + registration (`McpAuthDiscovery`), connecting and token refresh (`Connectors`), what this phone connected as published to the profile and what the other devices did (`SharedConnectors`), the Settings → Connectors page |
 | `ui/cloud/` | Sign-in, the Account screen, the Devices section |
-| `res/values*/nm_strings.xml` | Every nanoMuse string in the seventeen languages the app has (English, 简体中文, 繁體中文, German, Spanish, Filipino, French, Indonesian, Japanese, Korean, Malay, Polish, Brazilian Portuguese, Romanian, Russian, Thai, Turkish); every file carries the same keys, apart from the two the English file marks `translatable="false"` (the relay address example and the product name `nanoMuse Cloud`), and a missing one falls back to English |
+| `res/values*/nm_strings.xml` | Every nanoMuse string in the nineteen languages the app has (English, 简体中文, 繁體中文, Persian, Arabic, German, Spanish, Filipino, French, Indonesian, Japanese, Korean, Malay, Polish, Brazilian Portuguese, Romanian, Russian, Thai, Turkish); every file carries the same keys, apart from the two the English file marks `translatable="false"` (the relay address example and the product name `nanoMuse Cloud`), and a missing one falls back to English |
 
 ## Resume interrupted backups {#export-resume}
 

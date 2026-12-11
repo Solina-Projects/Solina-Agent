@@ -6,11 +6,10 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Fully translated nanoMuse catalogs carry the complete English key set and matching format
- * placeholders. Persian and Arabic are explicitly staged: Android falls back to the default
- * resources for strings not yet translated, so their present overrides are checked for valid
- * keys and placeholder parity without pretending the catalogs are complete. Plural quantities
- * are locale-specific, so only plural names are compared. Runs from the module directory.
+ * Every nanoMuse string in every language: each locale's `nm_strings.xml` under `res/values-…`
+ * carries exactly the keys of the English file, with the same format placeholders (a locale that lacked a key would
+ * silently fall back to English on the device). The plural quantities are the locale's own, so only
+ * the plural names are compared. Runs from the module directory, as unit tests do.
  */
 class NmStringsParityTest {
     private val res: File = listOf("src/main/res", "app/src/main/res").map(::File).first { it.isDirectory }
@@ -30,15 +29,9 @@ class NmStringsParityTest {
     private fun placeholders(f: File): Map<String, List<String>> =
         stringRx.findAll(f.readText()).associate { m -> m.groupValues[1] to placeholderRx.findAll(m.groupValues[2]).map { it.value }.sorted().toList() }
 
-    /** Fully translated catalogs must carry the complete English key set. */
     private fun localeFiles(): List<File> =
-        (res.listFiles() ?: emptyArray()).filter {
-            it.isDirectory && it.name.startsWith("values-") && it.name !in setOf("values-fa", "values-ar")
-        }.map { File(it, "nm_strings.xml") }.filter { it.exists() }.sortedBy { it.path }
-
-    /** Persian and Arabic are being translated in stages; Android safely falls back to English for absent keys. */
-    private fun stagedLocaleFiles(): List<File> =
-        listOf(File(res, "values-fa/nm_strings.xml"), File(res, "values-ar/nm_strings.xml")).filter { it.exists() }
+        (res.listFiles() ?: emptyArray()).filter { it.isDirectory && it.name.startsWith("values-") }
+            .map { File(it, "nm_strings.xml") }.filter { it.exists() }.sortedBy { it.path }
 
     @Test fun `every locale carries every key of the English file`() {
         val enFile = File(res, "values/nm_strings.xml")
@@ -53,22 +46,6 @@ class NmStringsParityTest {
             val extra = keys - en
             assertEquals("${f.locale} lacks ${missing.size} key(s): ${missing.sorted().take(8)}", emptySet<String>(), missing)
             assertEquals("${f.locale} has ${extra.size} key(s) English does not: ${extra.sorted().take(8)}", emptySet<String>(), extra)
-        }
-    }
-
-    @Test fun `staged Persian and Arabic catalogs only override known keys and preserve placeholders`() {
-        val enFile = File(res, "values/nm_strings.xml")
-        val en = names(enFile)
-        val enPlaceholders = placeholders(enFile)
-        val staged = stagedLocaleFiles()
-        assertEquals("expected both staged RTL catalogs", setOf("values-fa", "values-ar"), staged.map { it.parentFile.name }.toSet())
-        for (f in staged) {
-            val keys = names(f)
-            val unknown = keys - en
-            assertEquals("${f.locale} contains unknown keys: ${unknown.sorted().take(8)}", emptySet<String>(), unknown)
-            val theirs = placeholders(f)
-            val wrong = enPlaceholders.filter { (k, v) -> k in theirs && theirs[k] != v }.keys
-            assertEquals("${f.locale}: placeholders differ in ${wrong.sorted().take(8)}", emptySet<String>(), wrong)
         }
     }
 
@@ -91,7 +68,7 @@ class NmStringsParityTest {
     }
 
     @Test fun `no exclamation marks in the strings`() {
-        for (f in localeFiles() + stagedLocaleFiles() + File(res, "values/nm_strings.xml")) {
+        for (f in localeFiles() + File(res, "values/nm_strings.xml")) {
             val shouting = stringRx.findAll(f.readText()).filter { '!' in it.groupValues[2] || '！' in it.groupValues[2] }.map { it.groupValues[1] }.toList()
             assertEquals("${f.locale}: ${shouting.take(8)}", emptyList<String>(), shouting)
         }
@@ -104,7 +81,7 @@ class NmStringsParityTest {
      * whole in quotes, to keep a trailing space, is the one allowed use.
      */
     @Test fun `no bare double quote inside a string`() {
-        for (f in localeFiles() + stagedLocaleFiles() + File(res, "values/nm_strings.xml")) {
+        for (f in localeFiles() + File(res, "values/nm_strings.xml")) {
             val bare = stringRx.findAll(f.readText()).filter { m ->
                 val body = m.groupValues[2]
                 val wrapped = body.length >= 2 && body.startsWith("\"") && body.endsWith("\"") && body.count { it == '"' } == 2
@@ -117,7 +94,7 @@ class NmStringsParityTest {
     /** The house style: no em dashes in copy; a comma, colon or full stop instead. 非营利 is the word, not 非盈利. */
     @Test fun `no em dashes and no 非盈利 in the strings`() {
         val commentRx = Regex("""<!--.*?-->""", RegexOption.DOT_MATCHES_ALL)
-        for (f in localeFiles() + stagedLocaleFiles() + File(res, "values/nm_strings.xml")) {
+        for (f in localeFiles() + File(res, "values/nm_strings.xml")) {
             val body = f.readText().replace(commentRx, "")
             val dashed = Regex("""name="([^"]+)"[^<]*—""").findAll(body).map { it.groupValues[1] }.toList()
             assertEquals("${f.locale}: em dash in ${dashed.take(8)}", emptyList<String>(), dashed)

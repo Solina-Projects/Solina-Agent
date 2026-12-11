@@ -11,6 +11,16 @@
     <string name="nm_naming_title">اختر لي اسمًا</string>
     <string name="nm_naming_custom">اسم آخر…</string>
     <string name="nm_naming_placeholder">اكتب اسمًا هنا</string>
+    <string-array name="nm_name_suggestions">
+        <item>لؤلؤ</item>
+        <item>نور</item>
+        <item>زهرة</item>
+        <item>ياسمين</item>
+        <item>سندس</item>
+        <item>ميلو</item>
+        <item>شمس</item>
+        <item>بندق</item>
+    </string-array>
     <string name="nm_tab_chat">المحادثة</string>
     <string name="nm_tab_ideas">الأفكار</string>
     <string name="nm_tab_goals">الأهداف</string>
@@ -317,6 +327,9 @@
     <string name="nm_feed_part_morning">الصباح</string>
     <string name="nm_feed_part_afternoon">بعد الظهر</string>
     <string name="nm_feed_part_evening">المساء</string>
+    <string-array name="nm_weekdays">
+        <item>الاثنين</item><item>الثلاثاء</item><item>الأربعاء</item><item>الخميس</item><item>الجمعة</item><item>السبت</item><item>الأحد</item>
+    </string-array>
     <string name="nm_time_just_now">الآن</string>
     <string name="nm_sysfiles_title">ملفات النظام</string>
     <string name="nm_sysfiles_sort_recent">آخر التغييرات</string>

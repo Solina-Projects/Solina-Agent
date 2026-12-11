@@ -11,6 +11,16 @@
     <string name="nm_naming_title">برای من نامی انتخاب کنید</string>
     <string name="nm_naming_custom">نام دیگری…</string>
     <string name="nm_naming_placeholder">نام را اینجا بنویسید</string>
+    <string-array name="nm_name_suggestions">
+        <item>پیکو</item>
+        <item>نوشین</item>
+        <item>سوسو</item>
+        <item>فندق</item>
+        <item>نیلو</item>
+        <item>میلو</item>
+        <item>خورشید</item>
+        <item>بادام</item>
+    </string-array>
     <string name="nm_tab_chat">گفتگو</string>
     <string name="nm_tab_ideas">ایده‌ها</string>
     <string name="nm_tab_goals">هدف‌ها</string>
@@ -317,6 +327,9 @@
     <string name="nm_feed_part_morning">صبح</string>
     <string name="nm_feed_part_afternoon">بعدازظهر</string>
     <string name="nm_feed_part_evening">عصر</string>
+    <string-array name="nm_weekdays">
+        <item>دوشنبه</item><item>سه‌شنبه</item><item>چهارشنبه</item><item>پنجشنبه</item><item>جمعه</item><item>شنبه</item><item>یکشنبه</item>
+    </string-array>
     <string name="nm_time_just_now">همین الان</string>
     <string name="nm_sysfiles_title">فایل‌های سیستمی</string>
     <string name="nm_sysfiles_sort_recent">تغییرهای اخیر</string>
