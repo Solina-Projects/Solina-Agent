@@ -1772,4 +1772,6 @@
     <string name="chat_input_placeholder_hint_5">می‌توانید تعیین کنید کلید Enter پیام را بفرستد یا خط جدید درج کند</string>
     <string name="compact_progress">در حال فشرده‌سازی… %1$d ثانیه گذشته</string>
     <string name="compact_progress_split">در حال فشرده‌سازی… %1$d ثانیه · خلاصه‌سازی بخش‌به‌بخش (%2$d/%3$d)</string>
+    <string name="mcp_import_placeholder">{"mcpServers": {"notion": {"url": "…"}}}</string>
+    <string name="browser_use_tab_busy_timeout">ابزار دیگری در حال کار با زبانه مرورگر %1$d است و این درخواست در مدت %2$d ثانیه نوبت اجرا دریافت نکرد. چند ابزار نمی‌توانند هم‌زمان روی یک زبانه کار کنند. یک زبانه تازه باز کنید (عملیات: new_tab) و دوباره تلاش کنید.</string>
 </resources>
