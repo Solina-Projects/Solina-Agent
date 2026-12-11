@@ -1,0 +1,41 @@
+name: Build web assets for Persian and Arabic localization PR
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  build-and-commit:
+    if: github.event.pull_request.head.ref == 'feature/persian-arabic-localization-final' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out this localization branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build web app and regenerate committed server assets
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Commit generated assets when changed
+        run: |
+          if [ -z "$(git status --porcelain nanomuse/server/static)" ]; then
+            echo "Generated server assets are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nanomuse/server/static
+          git commit -s -m "build(web): refresh generated static assets"
+          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
