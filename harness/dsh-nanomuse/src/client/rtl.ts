@@ -76,7 +76,10 @@ html[data-nanomuse][dir="rtl"] :is(.nm-pf, .nm-split) { animation-name: nm-slide
 
 export function installRtlDirection(): () => void {
   const root = document.documentElement;
+  const previousDir = root.getAttribute("dir");
+  const hadRtlClass = root.classList.contains("nm-rtl");
   let style = document.getElementById("nanomuse-rtl-direction") as HTMLStyleElement | null;
+  const ownsStyle = !style;
   if (!style) {
     style = document.createElement("style");
     style.id = "nanomuse-rtl-direction";
@@ -99,7 +102,9 @@ export function installRtlDirection(): () => void {
   return () => {
     observer.disconnect();
     window.removeEventListener("languagechange", sync);
-    root.classList.remove("nm-rtl");
-    if (style?.parentNode) style.parentNode.removeChild(style);
+    if (previousDir === null) root.removeAttribute("dir");
+    else root.setAttribute("dir", previousDir);
+    root.classList.toggle("nm-rtl", hadRtlClass);
+    if (ownsStyle && style?.parentNode) style.parentNode.removeChild(style);
   };
 }
