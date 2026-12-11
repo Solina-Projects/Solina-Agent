@@ -28,10 +28,11 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Build cloud admin console and regenerate committed assets
+      - name: Check cloud admin console
         working-directory: cloud/console
         run: |
           npm ci
+          npm run check
           npm run build
       - name: Commit generated assets when changed
         run: |
