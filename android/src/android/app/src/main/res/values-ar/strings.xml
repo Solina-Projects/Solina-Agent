@@ -654,10 +654,10 @@
     <string name="export_summary_messages_value">%1$d رسالة</string>
     <string name="export_summary_timerange">النطاق الزمني</string>
     <string name="export_summary_timerange_value">%1$s إلى %2$s</string>
-    <string name="export_summary_attachments_value">%1$d مرفق</string>
+    <string name="export_summary_attachments_value">%1$d صورة / %2$d فيديو</string>
     <string name="export_summary_size">الحجم</string>
     <string name="export_summary_size_value">%1$s</string>
-    <string name="export_progress_running">جارٍ تجهيز التصدير…</string>
+    <string name="export_progress_running">جارٍ التصدير %1$d من %2$d…</string>
     <string name="export_progress_done">اكتمل التصدير</string>
     <string name="export_progress_failed">فشل التصدير</string>
     <string name="sessionlist_edit_title_category">تعديل العنوان والفئة</string>
@@ -676,5 +676,5 @@
     <string name="browser_enter_url_hint">أدخل عنوان الويب</string>
     <string name="browser_nav_forward">للأمام</string>
     <string name="browser_reload">إعادة التحميل</string>
-    <string name="browser_minis_browsing">التصفح المصغّر</string>
+    <string name="browser_minis_browsing">%1$s يتصفح الآن</string>
 </resources>
