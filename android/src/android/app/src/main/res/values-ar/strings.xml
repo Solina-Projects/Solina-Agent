@@ -1749,4 +1749,6 @@
     <string name="chat_input_placeholder_hint_5">يمكنك جعل مفتاح الإدخال يرسل الرسالة أو يضيف سطرًا جديدًا</string>
     <string name="compact_progress">جارٍ الضغط… مضى %1$d ثانية</string>
     <string name="compact_progress_split">جارٍ الضغط… %1$d ثانية · التلخيص على أجزاء (%2$d/%3$d)</string>
+    <string name="mcp_import_placeholder">{"mcpServers": {"notion": {"url": "…"}}}</string>
+    <string name="browser_use_tab_busy_timeout">تعمل أداة أخرى حاليًا على علامة تبويب المتصفح %1$d، ولم يتمكن هذا الطلب من الحصول على دوره خلال %2$d ثانية. لا يمكن لعدة أدوات العمل على علامة التبويب نفسها في الوقت ذاته. افتح علامة تبويب جديدة (الإجراء: new_tab) وحاول مجددًا.</string>
 </resources>
