@@ -29,9 +29,15 @@ class NmStringsParityTest {
     private fun placeholders(f: File): Map<String, List<String>> =
         stringRx.findAll(f.readText()).associate { m -> m.groupValues[1] to placeholderRx.findAll(m.groupValues[2]).map { it.value }.sorted().toList() }
 
+    /** Fully translated catalogs must carry the complete English key set. */
     private fun localeFiles(): List<File> =
-        (res.listFiles() ?: emptyArray()).filter { it.isDirectory && it.name.startsWith("values-") }
-            .map { File(it, "nm_strings.xml") }.filter { it.exists() }.sortedBy { it.path }
+        (res.listFiles() ?: emptyArray()).filter {
+            it.isDirectory && it.name.startsWith("values-") && it.name !in setOf("values-fa", "values-ar")
+        }.map { File(it, "nm_strings.xml") }.filter { it.exists() }.sortedBy { it.path }
+
+    /** Persian and Arabic are being translated in stages; Android safely falls back to English for absent keys. */
+    private fun stagedLocaleFiles(): List<File> =
+        listOf(File(res, "values-fa/nm_strings.xml"), File(res, "values-ar/nm_strings.xml")).filter { it.exists() }
 
     @Test fun `every locale carries every key of the English file`() {
         val enFile = File(res, "values/nm_strings.xml")
@@ -46,6 +52,22 @@ class NmStringsParityTest {
             val extra = keys - en
             assertEquals("${f.locale} lacks ${missing.size} key(s): ${missing.sorted().take(8)}", emptySet<String>(), missing)
             assertEquals("${f.locale} has ${extra.size} key(s) English does not: ${extra.sorted().take(8)}", emptySet<String>(), extra)
+        }
+    }
+
+    @Test fun `staged Persian and Arabic catalogs only override known keys and preserve placeholders`() {
+        val enFile = File(res, "values/nm_strings.xml")
+        val en = names(enFile)
+        val enPlaceholders = placeholders(enFile)
+        val staged = stagedLocaleFiles()
+        assertEquals("expected both staged RTL catalogs", setOf("values-fa", "values-ar"), staged.map { it.parentFile.name }.toSet())
+        for (f in staged) {
+            val keys = names(f)
+            val unknown = keys - en
+            assertEquals("${f.locale} contains unknown keys: ${unknown.sorted().take(8)}", emptySet<String>(), unknown)
+            val theirs = placeholders(f)
+            val wrong = enPlaceholders.filter { (k, v) -> k in theirs && theirs[k] != v }.keys
+            assertEquals("${f.locale}: placeholders differ in ${wrong.sorted().take(8)}", emptySet<String>(), wrong)
         }
     }
 
@@ -68,7 +90,7 @@ class NmStringsParityTest {
     }
 
     @Test fun `no exclamation marks in the strings`() {
-        for (f in localeFiles() + File(res, "values/nm_strings.xml")) {
+        for (f in localeFiles() + stagedLocaleFiles() + File(res, "values/nm_strings.xml")) {
             val shouting = stringRx.findAll(f.readText()).filter { '!' in it.groupValues[2] || '！' in it.groupValues[2] }.map { it.groupValues[1] }.toList()
             assertEquals("${f.locale}: ${shouting.take(8)}", emptyList<String>(), shouting)
         }
