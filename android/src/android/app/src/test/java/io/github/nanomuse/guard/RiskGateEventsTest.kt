@@ -119,7 +119,7 @@ class RiskGateEventsTest {
         }
         val prefs = mock(SharedPreferences::class.java)
         val editor = mock(SharedPreferences.Editor::class.java)
-        `when`(context.packageName).thenReturn("io.github.nanomuse.app")
+        `when`(context.packageName).thenReturn("io.github.solinaprojects.agent")
         `when`(context.packageManager).thenReturn(packageManager)
         `when`(packageManager.getPackageInfo(context.packageName, 0)).thenReturn(installed)
         `when`(context.getSharedPreferences("nanomuse_safety", Context.MODE_PRIVATE)).thenReturn(prefs)
