@@ -728,7 +728,6 @@
     <string name="nm_welcome_skip">فعلاً رد شوید</string>
     <string name="nm_welcome_hands_fine_print">بقیه قابلیت‌ها بدون این مجوزها هم کار می‌کنند. هر زمان بخواهید از تنظیمات ← کنترل صفحه به آن‌ها دسترسی دارید.</string>
     <string name="nm_welcome_meet_fine_print">پیش از هر کاری که قابل بازگشت نیست، مانند حذف، ارسال یا پرداخت، عامل متوقف می‌شود و ابتدا از شما می‌پرسد.</string>
-    <string name="nm_cloud_title">nanoMuse Cloud</string>
     <string name="nm_cloud_signin_title">شروع با nanoMuse Cloud</string>
     <string name="nm_cloud_signin_subtitle">کدی به گوشی یا صندوق ایمیل شما ارسال می‌شود، یا با گذرواژه وارد شوید.</string>
     <string name="nm_cloud_mode_code">با کد</string>
@@ -743,7 +742,6 @@
     <string name="nm_cloud_resend_in">ارسال دوباره تا %1$ds</string>
     <string name="nm_cloud_other_server">استفاده از سرور دیگر</string>
     <string name="nm_cloud_server_url">نشانی سرور واسط</string>
-    <string name="nm_cloud_server_hint">https://relay.example.org</string>
     <string name="nm_cloud_server_check">بررسی</string>
     <string name="nm_cloud_server_use">استفاده از این سرور</string>
     <string name="nm_cloud_server_now">سرور: %1$s</string>

@@ -744,7 +744,6 @@
     <string name="nm_welcome_skip">تخطي الآن</string>
     <string name="nm_welcome_hands_fine_print">تعمل بقية الميزات دون هذه الأذونات. تجدها ضمن الإعدادات ← التحكم بالشاشة متى أردت.</string>
     <string name="nm_welcome_meet_fine_print">قبل أي إجراء لا يمكن التراجع عنه، مثل الحذف أو الإرسال أو الدفع، يتوقف الوكيل ويطلب موافقتك أولًا.</string>
-    <string name="nm_cloud_title">nanoMuse Cloud</string>
     <string name="nm_cloud_signin_title">ابدأ باستخدام nanoMuse Cloud</string>
     <string name="nm_cloud_signin_subtitle">رمز إلى هاتفك أو بريدك، أو كلمة المرور إذا كنت قد عيّنت واحدة.</string>
     <string name="nm_cloud_mode_code">باستخدام رمز</string>
@@ -759,7 +758,6 @@
     <string name="nm_cloud_resend_in">إعادة الإرسال خلال %1$ds</string>
     <string name="nm_cloud_other_server">استخدام خادم آخر</string>
     <string name="nm_cloud_server_url">عنوان الخادم الوسيط</string>
-    <string name="nm_cloud_server_hint">https://relay.example.org</string>
     <string name="nm_cloud_server_check">تحقق</string>
     <string name="nm_cloud_server_use">استخدام هذا الخادم</string>
     <string name="nm_cloud_server_now">الخادم: %1$s</string>
