@@ -1427,4 +1427,5 @@
     <string name="nm_version_downloading">در حال بارگیری به‌روزرسانی (%1$d%%)…</string>
     <string name="nm_version_verifying">در حال بررسی بسته…</string>
     <string name="nm_version_ready">%1$s بارگیری شد؛ برای نصب لمس کنید</string>
+    <string name="nm_version_download_failed">بارگیری ناموفق بود؛ برای بازکردن صفحه بارگیری لمس کنید</string>
 </resources>
