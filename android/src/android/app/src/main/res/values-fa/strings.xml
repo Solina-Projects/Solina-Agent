@@ -638,10 +638,10 @@
     <string name="export_summary_messages_value">%1$d پیام</string>
     <string name="export_summary_timerange">بازه زمانی</string>
     <string name="export_summary_timerange_value">%1$s تا %2$s</string>
-    <string name="export_summary_attachments_value">%1$d پیوست</string>
+    <string name="export_summary_attachments_value">%1$d تصویر / %2$d ویدئو</string>
     <string name="export_summary_size">اندازه</string>
     <string name="export_summary_size_value">%1$s</string>
-    <string name="export_progress_running">در حال آماده‌سازی خروجی…</string>
+    <string name="export_progress_running">در حال خروجی گرفتن %1$d از %2$d…</string>
     <string name="export_progress_done">خروجی آماده شد</string>
     <string name="export_progress_failed">تهیه خروجی ناموفق بود</string>
     <string name="sessionlist_edit_title_category">ویرایش عنوان و دسته‌بندی</string>
@@ -660,5 +660,5 @@
     <string name="browser_enter_url_hint">نشانی وب را وارد کنید</string>
     <string name="browser_nav_forward">جلو</string>
     <string name="browser_reload">بارگذاری مجدد</string>
-    <string name="browser_minis_browsing">مرورگر داخلی</string>
+    <string name="browser_minis_browsing">%1$s در حال مرور است</string>
 </resources>
