@@ -186,8 +186,13 @@ export default function App() {
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
     localStorage.setItem(LANG_KEY, l);
-    document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+    document.documentElement.lang = l === "zh" ? "zh-CN" : l;
+    document.documentElement.dir = l === "fa" || l === "ar" ? "rtl" : "ltr";
   }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.documentElement.dir = lang === "fa" || lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
   const [dark, setDark] = useStored("nm.admin.dark", window.matchMedia("(prefers-color-scheme: dark)").matches);
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -356,9 +361,12 @@ export default function App() {
                     ) : (
                       <input className="inp w-28" placeholder={T.top.actor} title={T.top.actorHint} value={actorName} onChange={(e) => setActorName(e.target.value)} onBlur={() => actorStore.set(actorName)} />
                     )}
-                    <button type="button" className="btn sm" onClick={() => setLang(lang === "zh" ? "en" : "zh")}>
-                      {T.top.lang}
-                    </button>
+                    <select aria-label="Language" className="inp" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+                      <option value="en">English</option>
+                      <option value="zh">简体中文</option>
+                      <option value="fa">فارسی</option>
+                      <option value="ar">العربية</option>
+                    </select>
                     <button type="button" className="btn sm" title={T.top.theme} onClick={() => setDark(!dark)}>
                       {dark ? "☾" : "☀"}
                     </button>
