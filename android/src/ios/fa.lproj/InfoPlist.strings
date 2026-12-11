@@ -15,3 +15,8 @@
 "NSBluetoothAlwaysUsageDescription" = "nanoMuse برای جستجو، اتصال و ارتباط با دستگاه‌های BLE نزدیک از بلوتوث استفاده می‌کند.";
 "NSBluetoothPeripheralUsageDescription" = "nanoMuse برای جستجو، اتصال و ارتباط با دستگاه‌های BLE نزدیک از بلوتوث استفاده می‌کند.";
 "NSFaceIDUsageDescription" = "nanoMuse برای محافظت از گفتگوهای قفل‌شده از Face ID استفاده می‌کند تا فقط شما بتوانید محتوای آن‌ها را ببینید.";
+
+"NSHealthShareUsageDescription" = "nanoMuse برای خواندن داده‌های سلامت مانند تعداد قدم‌ها، ضربان قلب، خواب و تمرین‌ها از طرف شما به دسترسی HealthKit نیاز دارد.";
+"NSHealthUpdateUsageDescription" = "nanoMuse برای ثبت داده‌های سلامت مانند تعداد قدم‌ها، وزن و میزان آب مصرفی از طرف شما به دسترسی نوشتن در HealthKit نیاز دارد.";
+"NSAppleMusicUsageDescription" = "nanoMuse برای جستجو در کتابخانهٔ موسیقی و کنترل پخش از طرف شما به دسترسی کتابخانهٔ رسانه نیاز دارد.";
+"NSLocalNetworkUsageDescription" = "nanoMuse برای سرور اشکال‌زدایی و دسترسی دستیار به سرویس‌های در حال اجرا در شبکهٔ محلی شما از شبکهٔ محلی استفاده می‌کند.";
