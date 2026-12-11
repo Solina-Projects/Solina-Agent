@@ -15,3 +15,8 @@
 "NSBluetoothAlwaysUsageDescription" = "يستخدم nanoMuse Bluetooth للبحث عن أجهزة BLE القريبة والاتصال بها والتواصل معها.";
 "NSBluetoothPeripheralUsageDescription" = "يستخدم nanoMuse Bluetooth للبحث عن أجهزة BLE القريبة والاتصال بها والتواصل معها.";
 "NSFaceIDUsageDescription" = "يستخدم nanoMuse Face ID لحماية المحادثات المقفلة حتى تتمكن أنت وحدك من عرض محتواها.";
+
+"NSHealthShareUsageDescription" = "يحتاج nanoMuse إلى الوصول إلى HealthKit لقراءة بياناتك الصحية مثل الخطوات ومعدل ضربات القلب والنوم والتمارين نيابةً عنك.";
+"NSHealthUpdateUsageDescription" = "يحتاج nanoMuse إلى إذن الكتابة في HealthKit لتسجيل بيانات صحية مثل الخطوات والوزن وكمية الماء نيابةً عنك.";
+"NSAppleMusicUsageDescription" = "يستخدم nanoMuse الوصول إلى مكتبة الوسائط للبحث في مكتبتك الموسيقية والتحكم في التشغيل نيابةً عنك.";
+"NSLocalNetworkUsageDescription" = "يستخدم nanoMuse الشبكة المحلية لخادم التصحيح ولكي يتمكن المساعد من الوصول إلى الخدمات التي تعمل على شبكتك المحلية.";
