@@ -389,3 +389,18 @@ svg text {
     display: none;
   }
 }
+
+
+/* RTL support for Persian and Arabic administrative sessions. */
+html[dir="rtl"] { direction: rtl; }
+html[dir="rtl"] body { text-align: start; }
+html[dir="rtl"] .tbl th { text-align: start; }
+html[dir="rtl"] .tbl .num,
+html[dir="rtl"] .tbl th.num { text-align: end; }
+html[dir="rtl"] :is(input, select, textarea) { direction: rtl; text-align: start; }
+html[dir="rtl"] :is(code, .mono) { direction: ltr; unicode-bidi: isolate; text-align: left; }
+html[dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .mr-auto { margin-right: 0; margin-left: auto; }
+html[dir="rtl"] .border-r { border-right-width: 0; border-left-width: 1px; }
+html[dir="rtl"] .text-left { text-align: right; }
+html[dir="rtl"] .text-right { text-align: left; }
