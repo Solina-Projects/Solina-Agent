@@ -225,7 +225,7 @@
     <string name="permissions_category_media">رسانه</string>
     <string name="mention_scanning">در حال جستجوی فایل‌ها…</string>
     <string name="mention_no_match">فایل منطبقی پیدا نشد</string>
-    <string name="resume_banner_title">متوقف شد — برای ادامه بزنید</string>
+    <string name="resume_banner_title">متوقف شد. برای ادامه، «ازسرگیری» را بزنید</string>
     <string name="bg_section_footer">وظایف طولانی‌مدت عامل برای روشن نگه‌داشتن پردازنده هنگام خاموش‌بودن صفحه به مجوز نیاز دارند. بدون این تنظیمات، ممکن است سیستم پس از چند دقیقه اجرای پس‌زمینه را متوقف کند.</string>
     <string name="bg_overlay_nudge_channel_name">مجوز نمایش روی برنامه‌های دیگر</string>
     <string name="bg_overlay_nudge_channel_description">برای فعال‌کردن مجوز نمایش روی برنامه‌های دیگر یادآوری می‌کند تا پنجرهٔ وظیفهٔ پس‌زمینه نمایش داده شود.</string>
@@ -244,7 +244,7 @@
     <string name="a11y_repair_row_manual">فعال‌سازی دوبارهٔ دسترسی‌پذیری</string>
     <string name="a11y_repair_row_sub">احتمالاً با توقف اجباری برنامه، مجوز لغو شده است</string>
     <string name="a11y_repair_in_progress">در حال تعمیر…</string>
-    <string name="a11y_repair_failed">تعمیر ناموفق بود — آن را از تنظیمات فعال کنید</string>
+    <string name="a11y_repair_failed">تعمیر ناموفق بود. تلاش کنید آن را از تنظیمات فعال کنید</string>
     <string name="bg_service_notification_title">nanoMuse در حال کار است</string>
     <string name="bg_service_notification_text">%1$s | %2$s | %3$s</string>
     <string name="bg_service_notification_title_completed">وظیفه تکمیل شد</string>
