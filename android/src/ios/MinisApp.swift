@@ -86,6 +86,14 @@ struct MinisApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @AppStorage("appearanceMode") private var appearanceMode: Int = 0
     @AppStorage("appLanguage") private var appLanguage: String = ""
+
+    /// Keep SwiftUI layout direction in sync with the selected or system language.
+    private var appLayoutDirection: LayoutDirection {
+        let code = appLanguage.isEmpty
+            ? (Locale.current.language.languageCode?.identifier ?? "en")
+            : appLanguage
+        return code.hasPrefix("fa") || code.hasPrefix("ar") ? .rightToLeft : .leftToRight
+    }
     @StateObject private var shareCoordinator = ShareCoordinator.shared
     @ObservedObject private var fontSettings = FontSettings.shared
     @ObservedObject private var configConfirmGate = ConfigConfirmationGate.shared
@@ -206,6 +214,7 @@ struct MinisApp: App {
                 SpeechPlayerControl()
                 AppLockOverlay()
             }
+                .environment(\.layoutDirection, appLayoutDirection)
                 .onReceive(SessionLockStore.shared.$appIsLocked) { locked in
                     guard !locked, let url = pendingURLWhileLocked else { return }
                     pendingURLWhileLocked = nil

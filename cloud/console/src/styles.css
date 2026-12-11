@@ -365,7 +365,7 @@ code,
   display: block;
   border-radius: 6px;
   padding: 4px 8px;
-  text-align: right;
+  text-align: end;
   min-width: 56px;
 }
 svg text {
@@ -388,4 +388,17 @@ svg text {
   .hide-sm {
     display: none;
   }
+}
+
+/* RTL console support. Keep identifiers, URLs and numeric values LTR. */
+html[dir="rtl"] :is(input[type="email"], input[type="url"], input[type="tel"], input[type="number"], input[inputmode="numeric"]) {
+  direction: ltr;
+  text-align: left;
+}
+html[dir="rtl"] .drawer-in {
+  animation-name: slide-rtl;
+}
+@keyframes slide-rtl {
+  from { transform: translateX(-24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }

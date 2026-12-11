@@ -2,7 +2,10 @@
  *  (locales.test.ts checks the keys match and that no string carries an em dash or an
  *  exclamation mark). Plain sentences that say what a thing does. */
 
-export type Lang = "zh" | "en";
+import faWords from "./fa-words";
+import arWords from "./ar-words";
+
+export type Lang = "zh" | "en" | "fa" | "ar";
 
 export const zh = {
   an: {
@@ -2602,3 +2605,18 @@ export const en: Strings = {
     version: (v: string) => `relay ${v}`,
   },
 };
+
+
+/** Translate known shared UI phrases while preserving dynamic formatters and
+ *  safely falling back to English for console-specific copy not yet translated. */
+function translateKnown<T>(value: T, words: Record<string, string>): T {
+  if (typeof value === "string") return (words[value] ?? value) as T;
+  if (Array.isArray(value)) return value.map((item) => translateKnown(item, words)) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, translateKnown(item, words)])) as T;
+  }
+  return value;
+}
+
+export const fa: Strings = translateKnown(en, faWords);
+export const ar: Strings = translateKnown(en, arWords);

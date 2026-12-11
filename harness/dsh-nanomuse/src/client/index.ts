@@ -45,7 +45,7 @@ import { makeLibraryPanel } from './LibraryPanel.tsx'
 import { IconPanelLeft, IconPlus } from './icons.tsx'
 import { makeInviteButton } from './Invite.tsx'
 import { useLive } from './live.ts'
-import { en, zh } from './locales.ts'
+import { ar, en, fa, zh } from './locales.ts'
 import type { ChatActions } from './MuseChats.tsx'
 import { MuseHeader, type UseSessionStatus } from './MuseHeader.tsx'
 import { CONNECTORS_SECTION, makeConnectorsSection } from './Connectors.tsx'
@@ -65,6 +65,7 @@ import { makeMediaSection } from './MediaSection.tsx'
 import { makeModelsSection, MODELS_SECTION } from './ModelsSection.tsx'
 import { ensureStyles, setAccent, setMuseMode } from './styles.ts'
 import { useWin, win } from './win.ts'
+import { installRtlDirection } from './rtl.ts'
 
 export const name = 'nanomuse-client'
 /** Required services: slots, the locale table, the frame, the workspace UI's session actions, shortcuts. */
@@ -166,9 +167,11 @@ export function apply(ctx: ClientContext): void {
   const getService = (name: string): unknown => (ctx as unknown as { get(name: string): unknown }).get(name)
   const shell = createShellStore()
 
-  ctx.effect(() => locale.register('nanomuse', { en, zh }), 'nanomuse: dictionaries')
+  ctx.effect(() => locale.register('nanomuse', { en, zh, fa, ar }), 'nanomuse: dictionaries')
+  ctx.effect(() => installRtlDirection(), 'nanomuse: RTL direction')
   const t = locale.bind('nanomuse') as Translate
   ctx.effect(() => ensureStyles(), 'nanomuse: stylesheet')
+  ctx.effect(() => installRtlDirection(), 'nanomuse: rtl direction')
   // The Muse composer and column unless the Developer switch asks for the harness's own.
   ctx.effect(() => {
     const apply = () => setMuseMode(!getPrefs().showHarness, t('cpPlaceholder'), getPrefs().showSteps)

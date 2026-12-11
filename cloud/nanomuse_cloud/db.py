@@ -3885,9 +3885,7 @@ class Database:
     def devices_all(self) -> list[sqlite3.Row]:
         """All remembered devices across all accounts in one indexed pass (replaces N+1 in /v1/admin/accounts)."""
         with self._lock:
-            return self._conn.execute(
-                "SELECT account_id, id, name, kind, os, last_seen FROM devices ORDER BY last_seen DESC"
-            ).fetchall()
+            return self._conn.execute("SELECT account_id, id, name, kind, os, last_seen FROM devices ORDER BY last_seen DESC").fetchall()
 
     def forget_device(self, account_id: str, device_id: str) -> None:
         with self.tx() as c:

@@ -3,17 +3,21 @@
  *  and `useT()` hands the page its table. */
 
 import { createContext, useContext } from "react";
-import { en, zh, type Lang, type Strings } from "./locales";
+import { ar, en, fa, zh, type Lang, type Strings } from "./locales";
 
 export const LANG_KEY = "nm.admin.lang";
 
 export const initialLang = (): Lang => {
   const stored = localStorage.getItem(LANG_KEY);
-  if (stored === "zh" || stored === "en") return stored;
-  return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+  if (stored === "zh" || stored === "en" || stored === "fa" || stored === "ar") return stored;
+  const system = (navigator.language || "").toLowerCase();
+  if (system.startsWith("zh")) return "zh";
+  if (system.startsWith("fa")) return "fa";
+  if (system.startsWith("ar")) return "ar";
+  return "en";
 };
 
-export const tableOf = (lang: Lang): Strings => (lang === "zh" ? zh : en);
+export const tableOf = (lang: Lang): Strings => ({ zh, en, fa, ar })[lang];
 
 export const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "zh", setLang: () => undefined });
 

@@ -1,0 +1,22 @@
+/* Arabic permission prompts */
+"NSLocationWhenInUseUsageDescription" = "يستخدم nanoMuse موقعك لتسجيل مكان بدء جلسات المساعد في سجل الجلسات.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يستخدم nanoMuse الموقع في الخلفية لمواصلة مهام المساعد عند تشغيل التطبيق في الخلفية. تُستخدم بيانات الموقع فقط لتسجيل سجل اتصال الجلسات.";
+"NSCalendarsUsageDescription" = "يحتاج nanoMuse إلى الوصول إلى التقويم ليتمكن المساعد من الاطلاع على جدولك والتحقق من التوفر وإنشاء الأحداث نيابةً عنك.";
+"NSCalendarsFullAccessUsageDescription" = "يحتاج nanoMuse إلى الوصول إلى التقويم ليتمكن المساعد من الاطلاع على جدولك والتحقق من التوفر وإنشاء الأحداث نيابةً عنك.";
+"NSRemindersUsageDescription" = "يحتاج nanoMuse إلى الوصول إلى التذكيرات ليتمكن المساعد من الاطلاع عليها وإنشائها نيابةً عنك.";
+"NSRemindersFullAccessUsageDescription" = "يحتاج nanoMuse إلى الوصول إلى التذكيرات ليتمكن المساعد من الاطلاع عليها وإنشائها نيابةً عنك.";
+"NSCameraUsageDescription" = "يحتاج nanoMuse إلى الكاميرا لالتقاط الصور لمحادثات الذكاء الاصطناعي.";
+"NSPhotoLibraryUsageDescription" = "يحتاج nanoMuse إلى مكتبة الصور لإرفاق الصور بمحادثات الذكاء الاصطناعي.";
+"NSPhotoLibraryAddUsageDescription" = "يحتاج nanoMuse إلى إذنك لحفظ مقاطع الفيديو والصور في مكتبة الصور.";
+"NSContactsUsageDescription" = "يستخدم nanoMuse الوصول إلى جهات الاتصال للبحث عنها وعرضها وإدارتها نيابةً عنك.";
+"NSMicrophoneUsageDescription" = "يحتاج nanoMuse إلى الميكروفون للإدخال الصوتي في المحادثة.";
+"NSSpeechRecognitionUsageDescription" = "يستخدم nanoMuse التعرّف على الكلام لتحويل صوتك إلى رسائل نصية.";
+"NFCReaderUsageDescription" = "يستخدم nanoMuse تقنية NFC لقراءة علامات NFC وكتابتها نيابةً عنك.";
+"NSBluetoothAlwaysUsageDescription" = "يستخدم nanoMuse Bluetooth للبحث عن أجهزة BLE القريبة والاتصال بها والتواصل معها.";
+"NSBluetoothPeripheralUsageDescription" = "يستخدم nanoMuse Bluetooth للبحث عن أجهزة BLE القريبة والاتصال بها والتواصل معها.";
+"NSFaceIDUsageDescription" = "يستخدم nanoMuse Face ID لحماية المحادثات المقفلة حتى تتمكن أنت وحدك من عرض محتواها.";
+
+"NSHealthShareUsageDescription" = "يحتاج nanoMuse إلى الوصول إلى HealthKit لقراءة بياناتك الصحية مثل الخطوات ومعدل ضربات القلب والنوم والتمارين نيابةً عنك.";
+"NSHealthUpdateUsageDescription" = "يحتاج nanoMuse إلى إذن الكتابة في HealthKit لتسجيل بيانات صحية مثل الخطوات والوزن وكمية الماء نيابةً عنك.";
+"NSAppleMusicUsageDescription" = "يستخدم nanoMuse الوصول إلى مكتبة الوسائط للبحث في مكتبتك الموسيقية والتحكم في التشغيل نيابةً عنك.";
+"NSLocalNetworkUsageDescription" = "يستخدم nanoMuse الشبكة المحلية لخادم التصحيح ولكي يتمكن المساعد من الوصول إلى الخدمات التي تعمل على شبكتك المحلية.";

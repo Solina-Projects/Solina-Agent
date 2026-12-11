@@ -1,6 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { dictionaryKeys, getLocale, setLocaleSetting, t } from "./index";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { detectLocale, dictionaryKeys, getLocale, setLocaleSetting, t } from "./index";
 import zhCN from "./zh-CN";
+import fa from "./fa";
+import ar from "./ar";
 
 // The app's source, as text, so the dictionary can be checked against what is actually rendered.
 const SOURCES = import.meta.glob<string>(["../**/*.ts", "../**/*.tsx", "!../**/*.test.ts", "!../i18n/**"], {
@@ -9,7 +11,10 @@ const SOURCES = import.meta.glob<string>(["../**/*.ts", "../**/*.tsx", "!../**/*
   eager: true,
 });
 
-afterEach(() => setLocaleSetting("en"));
+afterEach(() => {
+  setLocaleSetting("en");
+  vi.unstubAllGlobals();
+});
 
 describe("t", () => {
   it("returns the English key when there is no translation", () => {
@@ -60,6 +65,60 @@ describe("zh-CN dictionary", () => {
 
   it("has no empty translations", () => {
     expect(dictionaryKeys("zh-CN").filter((k) => !zhCN[k].trim())).toEqual([]);
+  });
+});
+
+describe("Persian and Arabic locales", () => {
+  it("translates core UI strings and preserves interpolation variables", () => {
+    setLocaleSetting("fa");
+    expect(getLocale()).toBe("fa");
+    expect(t("Chat")).toBe("گفتگو");
+    expect(t("Working on your goal: {title}", { title: "Run" })).toBe("در حال پیگیری هدف شما: Run");
+    setLocaleSetting("ar");
+    expect(getLocale()).toBe("ar");
+    expect(t("Chat")).toBe("المحادثة");
+    expect(t("Working on your goal: {title}", { title: "Run" })).toBe("يعمل على هدفك: Run");
+  });
+
+  it("sets the document direction for RTL languages and restores LTR", () => {
+    vi.stubGlobal("document", { documentElement: { lang: "", dir: "" } });
+    setLocaleSetting("fa");
+    expect(document.documentElement.lang).toBe("fa");
+    expect(document.documentElement.dir).toBe("rtl");
+    setLocaleSetting("ar");
+    expect(document.documentElement.dir).toBe("rtl");
+    setLocaleSetting("en");
+    expect(document.documentElement.dir).toBe("ltr");
+  });
+
+  it("keeps all translated placeholder names intact", () => {
+    const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    for (const [locale, dictionary] of [["fa", fa], ["ar", ar]] as const) {
+      const broken = Object.entries(dictionary).filter(([key, value]) => JSON.stringify(vars(key)) !== JSON.stringify(vars(value)));
+      expect(broken, `placeholder mismatch in ${locale}`).toEqual([]);
+    }
+  });
+
+  it("detects Persian and Arabic browser locales", () => {
+    vi.stubGlobal("navigator", { language: "fa-IR", languages: ["fa-IR", "en-US"] });
+    expect(detectLocale()).toBe("fa");
+    vi.stubGlobal("navigator", { language: "ar-SA", languages: ["ar-SA", "en-US"] });
+    expect(detectLocale()).toBe("ar");
+    vi.stubGlobal("navigator", { language: "en-US", languages: ["en-US"] });
+    expect(detectLocale()).toBe("en");
+  });
+
+  it("keeps the essential settings, navigation and error strings translated", () => {
+    const essential = ["Chat", "Settings", "Language", "Connections", "Devices", "Memory", "Skills", "Save", "Cancel", "Delete", "Search", "Send", "Sign in", "Sign out", "Privacy policy", "Could not load.", "Could not send", "Try again"];
+    for (const [locale, dictionary] of [["fa", fa], ["ar", ar]] as const) {
+      const missing = essential.filter((key) => !dictionary[key]?.trim());
+      expect(missing, `missing essential ${locale} strings`).toEqual([]);
+    }
+  });
+
+  it("does not contain empty Persian or Arabic translations", () => {
+    expect(Object.entries(fa).filter(([, value]) => !value.trim()).map(([key]) => key)).toEqual([]);
+    expect(Object.entries(ar).filter(([, value]) => !value.trim()).map(([key]) => key)).toEqual([]);
   });
 });
 

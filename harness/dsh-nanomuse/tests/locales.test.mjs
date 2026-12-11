@@ -14,6 +14,10 @@ const here = fileURLToPath(new URL('.', import.meta.url))
 let dir
 let en
 let zh
+let fa
+let ar
+let fa
+let ar
 
 /** Entries whose Chinese is, on purpose, the English: names, a URL, a field label the vendors use. */
 const SAME_ON_PURPOSE = new Set([
@@ -44,7 +48,7 @@ before(async () => {
     outfile: join(dir, 'locales.mjs'),
     logLevel: 'silent',
   })
-  ;({ en, zh } = await import(pathToFileURL(join(dir, 'locales.mjs')).href))
+  ;({ en, zh, fa, ar } = await import(pathToFileURL(join(dir, 'locales.mjs')).href))
 })
 
 after(async () => {
@@ -55,9 +59,48 @@ test('en and zh have the same keys', () => {
   assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort())
 })
 
+test('all four dictionaries have the same keys', () => {
+  for (const [name, dict] of [['zh', zh], ['fa', fa], ['ar', ar]]) {
+    assert.deepEqual(Object.keys(dict).sort(), Object.keys(en).sort(), name)
+  }
+})
+
+test('Persian and Arabic retain every English interpolation placeholder', () => {
+  for (const [name, dict] of [['fa', fa], ['ar', ar]]) {
+    const off = Object.keys(en).filter((key) => holes(en[key]) !== holes(dict[key]))
+    assert.deepEqual(off, [], name)
+  }
+})
+
+test('Persian and Arabic dictionaries identify their locale and translate core actions', () => {
+  assert.equal(fa.langTag, 'fa')
+  assert.equal(ar.langTag, 'ar')
+  assert.notEqual(fa.signIn, en.signIn)
+  assert.notEqual(ar.signIn, en.signIn)
+  assert.notEqual(fa.devicesTitle, en.devicesTitle)
+  assert.notEqual(ar.devicesTitle, en.devicesTitle)
+})
+
 test('every {hole} of an English string is in its Chinese twin', () => {
   const off = Object.keys(en).filter((k) => holes(en[k]) !== holes(zh[k]))
   assert.deepEqual(off, [])
+})
+
+test('Persian and Arabic carry the same keys as English', () => {
+  assert.deepEqual(Object.keys(fa).sort(), Object.keys(en).sort())
+  assert.deepEqual(Object.keys(ar).sort(), Object.keys(en).sort())
+})
+
+test('Persian and Arabic preserve every format placeholder', () => {
+  for (const [locale, dict] of [['fa', fa], ['ar', ar]]) {
+    const off = Object.keys(en).filter((k) => holes(en[k]) !== holes(dict[k]))
+    assert.deepEqual(off, [], `${locale} placeholder mismatch`)
+  }
+})
+
+test('Persian and Arabic dictionaries have explicit locale tags', () => {
+  assert.equal(fa.langTag, 'fa')
+  assert.equal(ar.langTag, 'ar')
 })
 
 test('a Chinese entry equals the English only when it is a name', () => {

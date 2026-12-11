@@ -1,4 +1,6 @@
-/** The words of the nanoMuse browser half, English and Chinese. */
+/** The words of the nanoMuse browser half, English, Chinese, Persian and Arabic. */
+import faWords from './fa-words.ts'
+import arWords from './ar-words.ts'
 
 export const en = {
   /** Which dictionary this is; the pages that carry two-language text pick by it. */
@@ -3471,6 +3473,17 @@ export const zh: typeof en = {
   rfSignIn: '登录',
   rfSettings: '打开「设置 → nanoMuse Cloud」',
 }
+
+/** Apply verified common phrases and keep every unmatched source phrase as English fallback. */
+function translated(words: Record<string, string>, langTag: 'fa' | 'ar'): typeof en {
+  return Object.fromEntries(Object.entries(en).map(([key, value]) => [
+    key,
+    key === 'langTag' ? langTag : typeof value === 'string' ? (words[value] ?? value) : value,
+  ])) as typeof en
+}
+
+export const fa = translated(faWords, 'fa')
+export const ar = translated(arWords, 'ar')
 
 export type Words = keyof typeof en
 

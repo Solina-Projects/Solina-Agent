@@ -1548,6 +1548,16 @@ html[data-nm-muse] [data-conversation-scroll]:has(> .nm-intro-host) [class*="_co
 .nm-md-bar { height: 4px; margin: 0 14px 12px; border-radius: 999px; background: var(--dsw-alias-bg-layer-3); overflow: hidden; }
 .nm-md-bar > span { display: block; height: 100%; background: var(--nm-accent, #0064d4); border-radius: 999px; transition: width 300ms; }
 .nm-md-failed { color: #c9302c; }
+
+/* RTL scripts inherit the document direction; technical identifiers remain LTR. */
+html[dir="rtl"] :is(input[type="email"], input[type="url"], input[type="tel"], input[type="number"], input[inputmode="numeric"], [data-direction="ltr"]) {
+  direction: ltr;
+  text-align: left;
+}
+html[dir="rtl"] :is(code, pre, .nm-hc-mono, [data-ltr]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
 `
 
 /** Put the stylesheet in the head once and mark the document as ours. */

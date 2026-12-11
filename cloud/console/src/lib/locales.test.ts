@@ -3,7 +3,7 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { en, zh } from "./locales";
+import { ar, en, fa, zh } from "./locales";
 
 type Tree = Record<string, unknown>;
 
@@ -26,6 +26,15 @@ describe("locales", () => {
     const onlyEn = [...e.keys()].filter((k) => !z.has(k));
     expect(onlyZh, "keys only in zh").toEqual([]);
     expect(onlyEn, "keys only in en").toEqual([]);
+  });
+
+  it("keeps Persian and Arabic catalogs structurally aligned with English", () => {
+    for (const [locale, table] of [["fa", fa], ["ar", ar]] as const) {
+      const localized = walk(table as unknown as Tree);
+      expect([...localized.keys()].filter((k) => !e.has(k)), `${locale} keys absent from en`).toEqual([]);
+      expect([...e.keys()].filter((k) => !localized.has(k)), `en keys absent from ${locale}`).toEqual([]);
+      expect([...localized.entries()].filter(([, value]) => typeof value === "string" && !value.trim()).map(([key]) => key)).toEqual([]);
+    }
   });
 
   it("has the same kind of value for every key", () => {
