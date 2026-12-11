@@ -266,14 +266,6 @@ jobs:
       - name: Type-check and build
         run: npm run build
         working-directory: web
-      - name: Upload generated web bundle for inspection
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: web-static-build
-          path: nanomuse/server/static/
-          if-no-files-found: error
-          retention-days: 1
-
       - name: Built app is committed
         # a dependency bump changes the bundle by definition; the rebuild lands right after
         # the merge (see CONTRIBUTING.md, "Releasing")

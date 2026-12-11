@@ -98,7 +98,7 @@ def test_avatar_preset_copy_is_localized_in_every_mobile_locale() -> None:
     keys.add("nm_avatar_preset_a11y")
     keys.add("nm_avatar_preset_ai")
     locale_files = sorted(android_res.glob("values*/nm_strings.xml"))
-    assert len(locale_files) == 17
+    assert len(locale_files) == 19
     for path in locale_files:
         present = {node.attrib["name"] for node in ElementTree.parse(path).getroot()}
         assert keys <= present, path
@@ -117,4 +117,4 @@ def test_avatar_preset_copy_is_localized_in_every_mobile_locale() -> None:
         "a small acorn-shaped copper automaton with sage panels and a muted-blue scarf",
         "AI-generated inspiration",
     ):
-        assert len(ios["strings"][key]["localizations"]) == 9
+        assert len(ios["strings"][key]["localizations"]) == 11
