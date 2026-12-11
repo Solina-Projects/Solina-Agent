@@ -225,7 +225,7 @@
     <string name="permissions_category_media">الوسائط</string>
     <string name="mention_scanning">جارٍ فحص الملفات…</string>
     <string name="mention_no_match">لم يتم العثور على ملفات مطابقة</string>
-    <string name="resume_banner_title">تمت المقاطعة — اضغط على استئناف للمتابعة</string>
+    <string name="resume_banner_title">تم إيقافه. اضغط على «استئناف» للمتابعة</string>
     <string name="bg_section_footer">تحتاج مهام الوكيل الطويلة إلى إذن لإبقاء المعالج نشطًا أثناء إيقاف الشاشة. بدون هذه الإعدادات، قد يوقف النظام الاستدلال بعد بضع دقائق في الخلفية.</string>
     <string name="bg_overlay_nudge_channel_name">إذن العرض فوق التطبيقات</string>
     <string name="bg_overlay_nudge_channel_description">يذكّرك بمنح إذن العرض فوق التطبيقات حتى تظهر نافذة المهمة في الخلفية.</string>
@@ -244,7 +244,7 @@
     <string name="a11y_repair_row_manual">إعادة تفعيل إمكانية الوصول</string>
     <string name="a11y_repair_row_sub">تم إلغاء الإذن، على الأرجح بسبب الإيقاف الإجباري</string>
     <string name="a11y_repair_in_progress">جارٍ الإصلاح…</string>
-    <string name="a11y_repair_failed">فشل الإصلاح — حاول تفعيله من الإعدادات</string>
+    <string name="a11y_repair_failed">فشل الإصلاح. حاول تفعيله من الإعدادات</string>
     <string name="bg_service_notification_title">nanoMuse قيد التشغيل</string>
     <string name="bg_service_notification_text">%1$s | %2$s | %3$s</string>
     <string name="bg_service_notification_title_completed">اكتملت المهمة</string>
@@ -258,7 +258,7 @@
     <string name="rom_autostart_row_subtitle">تفعيل nanoMuse على %1$s</string>
     <string name="browser_settings_ua_not_set">غير مضبوط</string>
     <string name="check_update_install_launch_failed">تعذر تشغيل أداة التثبيت. تحقق من إذن «تثبيت التطبيقات غير المعروفة» أو افتح ملف APK الذي تم تنزيله يدويًا.</string>
-    <string name="check_update_install_hint">ملاحظة: إذا لم يظهر أي رد أثناء التثبيت، فقد لا يتطابق التوقيع — أزل الإصدار السابق أولًا ثم نزّل الملف مجددًا.</string>
+    <string name="check_update_install_hint">تلميح: إذا لم تظهر أي رسالة أثناء التثبيت، فقد لا يتطابق التوقيع. أزل الإصدار السابق أولًا ثم نزّل الملف مجددًا.</string>
     <string name="a11y_repair_dialog_message_shizuku">فقد nanoMuse إذن إمكانية الوصول، ويحدث ذلك بعد فرض إيقاف التطبيق. يتوفر Shizuku ويمكنه استعادة الإذن الآن دون فتح الإعدادات.</string>
     <string name="a11y_repair_dialog_message_manual">فقد nanoMuse إذن إمكانية الوصول، ويحدث ذلك بعد فرض إيقاف التطبيق. أعد تفعيل nanoMuse من الإعدادات ← إمكانية الوصول للمتابعة.</string>
     <string name="a11y_repair_footer_shizuku">يزيل Android إذن إمكانية الوصول كلما تم فرض إيقاف التطبيق ولا يستعيده تلقائيًا. يمكن لـ Shizuku إعادة منحه مباشرة.</string>
