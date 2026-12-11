@@ -711,4 +711,23 @@
     <string name="browser_settings_idle_timeout">مهلة خمول علامة التبويب</string>
     <string name="browser_settings_idle_timeout_desc">تُغلق علامات التبويب غير المستخدمة بعد هذا العدد من الدقائق لتوفير الذاكرة.</string>
     <string name="browser_settings_minutes_label">دقائق</string>
+    <string name="browser_settings_cookies_title">ملفات تعريف الارتباط وبيانات المواقع</string>
+    <string name="browser_settings_filter_by_domain">التصفية حسب النطاق</string>
+    <string name="browser_settings_no_domains_match">لا توجد نطاقات تطابق «%1$s»</string>
+    <string name="browser_settings_cookies_stored">تُخزّن ملفات تعريف الارتباط على هذا الجهاز</string>
+    <string name="browser_settings_no_cookies">لا توجد ملفات تعريف ارتباط محفوظة</string>
+    <string name="browser_settings_clear_cookies_for">مسح ملفات تعريف الارتباط لـ %1$s</string>
+    <string name="browser_settings_clear_all_cookies">مسح جميع ملفات تعريف الارتباط والبيانات</string>
+    <string name="browser_settings_clear_all_dialog_title">هل تريد مسح جميع بيانات المواقع؟</string>
+    <string name="browser_settings_clear_all_dialog_message">سيؤدي ذلك إلى إزالة جميع ملفات تعريف الارتباط وبيانات المواقع. سيتم تسجيل خروجك من جميع المواقع.</string>
+    <string name="browser_history_title">السجل</string>
+    <string name="browser_history_search">البحث في السجل</string>
+    <string name="browser_history_empty_title">سجل التصفح فارغ</string>
+    <string name="browser_history_empty_subtitle">يُحتفظ بالسجل لمدة 7 أيام</string>
+    <string name="browser_history_results">النتائج</string>
+    <string name="browser_history_clear_dialog_title">هل تريد مسح سجل التصفح؟</string>
+    <string name="browser_history_clear_dialog_message">سيؤدي ذلك إلى إزالة سجل التصفح بالكامل. لا يمكن التراجع عن ذلك.</string>
+    <string name="terminal_title">طرفية nanoMuse</string>
+    <string name="terminal_hide_keyboard">إخفاء لوحة المفاتيح</string>
+    <string name="action_print">طباعة</string>
 </resources>
