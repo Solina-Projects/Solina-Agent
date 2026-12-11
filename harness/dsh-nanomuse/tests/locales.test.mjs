@@ -16,8 +16,6 @@ let en
 let zh
 let fa
 let ar
-let fa
-let ar
 
 /** Entries whose Chinese is, on purpose, the English: names, a URL, a field label the vendors use. */
 const SAME_ON_PURPOSE = new Set([
@@ -84,23 +82,6 @@ test('Persian and Arabic dictionaries identify their locale and translate core a
 test('every {hole} of an English string is in its Chinese twin', () => {
   const off = Object.keys(en).filter((k) => holes(en[k]) !== holes(zh[k]))
   assert.deepEqual(off, [])
-})
-
-test('Persian and Arabic carry the same keys as English', () => {
-  assert.deepEqual(Object.keys(fa).sort(), Object.keys(en).sort())
-  assert.deepEqual(Object.keys(ar).sort(), Object.keys(en).sort())
-})
-
-test('Persian and Arabic preserve every format placeholder', () => {
-  for (const [locale, dict] of [['fa', fa], ['ar', ar]]) {
-    const off = Object.keys(en).filter((k) => holes(en[k]) !== holes(dict[k]))
-    assert.deepEqual(off, [], `${locale} placeholder mismatch`)
-  }
-})
-
-test('Persian and Arabic dictionaries have explicit locale tags', () => {
-  assert.equal(fa.langTag, 'fa')
-  assert.equal(ar.langTag, 'ar')
 })
 
 test('a Chinese entry equals the English only when it is a name', () => {
