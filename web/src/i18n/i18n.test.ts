@@ -88,7 +88,7 @@ describe("Persian and Arabic locales", () => {
   });
 
   it("keeps all translated placeholder names intact", () => {
-    const vars = (s: string) => [...s.matchAll(/\\{(\\w+)\\}/g)].map((m) => m[1]).sort();
+    const vars = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
     for (const [locale, dictionary] of [["fa", fa], ["ar", ar]] as const) {
       const broken = Object.entries(dictionary).filter(([key, value]) => JSON.stringify(vars(key)) !== JSON.stringify(vars(value)));
       expect(broken, `placeholder mismatch in ${locale}`).toEqual([]);
