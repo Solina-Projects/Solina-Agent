@@ -1,0 +1,22 @@
+/* Persian permission prompts */
+"NSLocationWhenInUseUsageDescription" = "nanoMuse برای ثبت محل شروع نشست‌های دستیار در تاریخچهٔ نشست‌ها از موقعیت مکانی شما استفاده می‌کند.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "nanoMuse برای ادامهٔ اجرای وظایف دستیار در پس‌زمینه از موقعیت مکانی استفاده می‌کند. داده‌های مکانی فقط برای ثبت تاریخچهٔ اتصال نشست‌ها به کار می‌روند.";
+"NSCalendarsUsageDescription" = "nanoMuse برای مشاهدهٔ برنامه، بررسی زمان‌های آزاد و ایجاد رویدادها از طرف شما به دسترسی تقویم نیاز دارد.";
+"NSCalendarsFullAccessUsageDescription" = "nanoMuse برای مشاهدهٔ برنامه، بررسی زمان‌های آزاد و ایجاد رویدادها از طرف شما به دسترسی تقویم نیاز دارد.";
+"NSRemindersUsageDescription" = "nanoMuse برای مشاهده و ایجاد یادآورها از طرف شما به دسترسی یادآورها نیاز دارد.";
+"NSRemindersFullAccessUsageDescription" = "nanoMuse برای مشاهده و ایجاد یادآورها از طرف شما به دسترسی یادآورها نیاز دارد.";
+"NSCameraUsageDescription" = "nanoMuse برای گرفتن عکس در گفتگوهای هوش مصنوعی به دوربین نیاز دارد.";
+"NSPhotoLibraryUsageDescription" = "nanoMuse برای پیوست‌کردن تصویر به گفتگوهای هوش مصنوعی به دسترسی کتابخانهٔ تصاویر نیاز دارد.";
+"NSPhotoLibraryAddUsageDescription" = "nanoMuse برای ذخیرهٔ ویدیوها و تصاویر در کتابخانهٔ تصاویر به اجازهٔ شما نیاز دارد.";
+"NSContactsUsageDescription" = "nanoMuse برای جستجو، مشاهده و مدیریت مخاطبان از طرف شما به دسترسی مخاطبان نیاز دارد.";
+"NSMicrophoneUsageDescription" = "nanoMuse برای ورود صوتی به میکروفون نیاز دارد.";
+"NSSpeechRecognitionUsageDescription" = "nanoMuse برای تبدیل گفتار شما به پیام متنی از تشخیص گفتار استفاده می‌کند.";
+"NFCReaderUsageDescription" = "nanoMuse برای خواندن و نوشتن برچسب‌های NFC از طرف شما از NFC استفاده می‌کند.";
+"NSBluetoothAlwaysUsageDescription" = "nanoMuse برای جستجو، اتصال و ارتباط با دستگاه‌های BLE نزدیک از بلوتوث استفاده می‌کند.";
+"NSBluetoothPeripheralUsageDescription" = "nanoMuse برای جستجو، اتصال و ارتباط با دستگاه‌های BLE نزدیک از بلوتوث استفاده می‌کند.";
+"NSFaceIDUsageDescription" = "nanoMuse برای محافظت از گفتگوهای قفل‌شده از Face ID استفاده می‌کند تا فقط شما بتوانید محتوای آن‌ها را ببینید.";
+
+"NSHealthShareUsageDescription" = "nanoMuse برای خواندن داده‌های سلامت مانند تعداد قدم‌ها، ضربان قلب، خواب و تمرین‌ها از طرف شما به دسترسی HealthKit نیاز دارد.";
+"NSHealthUpdateUsageDescription" = "nanoMuse برای ثبت داده‌های سلامت مانند تعداد قدم‌ها، وزن و میزان آب مصرفی از طرف شما به دسترسی نوشتن در HealthKit نیاز دارد.";
+"NSAppleMusicUsageDescription" = "nanoMuse برای جستجو در کتابخانهٔ موسیقی و کنترل پخش از طرف شما به دسترسی کتابخانهٔ رسانه نیاز دارد.";
+"NSLocalNetworkUsageDescription" = "nanoMuse برای سرور اشکال‌زدایی و دسترسی دستیار به سرویس‌های در حال اجرا در شبکهٔ محلی شما از شبکهٔ محلی استفاده می‌کند.";

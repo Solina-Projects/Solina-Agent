@@ -8,23 +8,27 @@
  */
 import { useSyncExternalStore } from "react";
 import zhCN from "./zh-CN";
+import fa from "./fa";
+import ar from "./ar";
 
-export type Locale = "en" | "zh-CN";
+export type Locale = "en" | "zh-CN" | "fa" | "ar";
 export type LocaleSetting = Locale | "auto";
 
 export const LOCALES: Array<{ value: LocaleSetting; label: string }> = [
   { value: "auto", label: "Auto" },
   { value: "en", label: "English" },
+  { value: "fa", label: "فارسی" },
+  { value: "ar", label: "العربية" },
   { value: "zh-CN", label: "简体中文" },
 ];
 
 const STORAGE_KEY = "nanomuse_locale";
-const DICTS: Record<Locale, Record<string, string>> = { en: {}, "zh-CN": zhCN };
+const DICTS: Record<Locale, Record<string, string>> = { en: {}, "zh-CN": zhCN, fa, ar };
 
 function load(): LocaleSetting {
   try {
     const v = localStorage.getItem(STORAGE_KEY);
-    if (v === "en" || v === "zh-CN" || v === "auto") return v;
+    if (v === "en" || v === "zh-CN" || v === "fa" || v === "ar" || v === "auto") return v;
   } catch {
     // private mode / no storage: stay on auto
   }
@@ -37,6 +41,8 @@ const listeners = new Set<() => void>();
 /** What the browser is set to, reduced to a locale we have. */
 export function detectLocale(): Locale {
   const langs = typeof navigator === "undefined" ? [] : [navigator.language, ...(navigator.languages ?? [])];
+  if (langs.some((l) => /^fa(?:-|$)/i.test(l ?? ""))) return "fa";
+  if (langs.some((l) => /^ar(?:-|$)/i.test(l ?? ""))) return "ar";
   return langs.some((l) => /^zh\b/i.test(l ?? "")) ? "zh-CN" : "en";
 }
 
@@ -61,7 +67,11 @@ export function setLocaleSetting(next: LocaleSetting): void {
 
 /** `<html lang>` follows the locale so fonts, hyphenation and screen readers agree with the text. */
 export function applyLang(): void {
-  if (typeof document !== "undefined") document.documentElement.lang = getLocale();
+  if (typeof document !== "undefined") {
+    const locale = getLocale();
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "fa" || locale === "ar" ? "rtl" : "ltr";
+  }
 }
 
 function subscribe(fn: () => void): () => void {
@@ -154,7 +164,10 @@ export function useT(): typeof t {
 
 /** Locale tag for Intl / toLocale*String, so dates and numbers follow the UI language. */
 export function intlLocale(): string {
-  return getLocale() === "zh-CN" ? "zh-CN" : "en-US";
+  const locale = getLocale();
+  if (locale === "fa") return "fa-IR";
+  if (locale === "ar") return "ar";
+  return locale === "zh-CN" ? "zh-CN" : "en-US";
 }
 
 /** Names of translated keys, for tests and for spotting strings that lack a translation. */
